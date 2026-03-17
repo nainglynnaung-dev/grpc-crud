@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.nla.ly.grpc";
+option java_outer_classname = "HelloWorldProto";
+
+// The greeting service definition.
+service Product {
+  // Sends a greeting
+  rpc save(ProductRequest) returns (ProductReply) {}
+  rpc update(ProductRequest) returns (stream ProductReply) {}
+}
+
+// The request message containing the user's name.
+message ProductRequest {
+  string productName = 1;
+  String category=2;
+  int64 price=3;
+}
+
+// The response message containing the greetings
+message ProductReply {
+  int64 status=1;
+  string message = 2;
+}
